@@ -133,9 +133,6 @@ class Config:
         :return: list of config entries
         """
         entries = set()
-        for attribute in map(lambda x: getattr(self, x), dir(self)):
-            if isinstance(attribute, ConfigEntry):
-                entries.add(attribute)
 
         entry_env_keys = list(map(lambda x: x.env_key, entries))
         duplicates = find_duplicates(entry_env_keys)
