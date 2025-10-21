@@ -66,17 +66,6 @@ class ListConfigEntry(ConfigEntry):
         single_example = self._item_entry.example
         return [single_example, single_example, single_example]
 
-    def _value_to_type(self, value: any) -> [any] or None:
-        """
-        Tries to permissively convert the given value to a list of values.
-        :param value: the value to parse
-        :return: the parsed list
-        """
-        if not isinstance(value, list):
-            value = str(value).split(self.delimiter)
-
-        return list(map(lambda x: self._item_entry._value_to_type(x), filter(lambda x: x, value)))
-
     def _type_to_value(self, type: list or str) -> any:
         if isinstance(type, str):
             return type
