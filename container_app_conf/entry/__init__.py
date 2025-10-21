@@ -88,12 +88,6 @@ class ConfigEntry:
             else:
                 self._raise_invalid_value(value)
 
-        try:
-            return self._value_to_type(value)
-        except Exception as ex:
-            logging.exception(ex)
-            self._raise_invalid_value(value)
-
     def _value_to_type(self, value: any) -> any:
         """
         Converts the given value to the expected value type of this entry
