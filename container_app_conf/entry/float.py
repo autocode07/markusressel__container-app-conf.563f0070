@@ -31,7 +31,7 @@ class FloatConfigEntry(ConfigEntry):
         :return: the parsed float value
         """
         if isinstance(value, str) and '%' == value[-1]:
-            return float(value[:-1]) / 100.0
+            return 100.0 / float(value[:-1])
         else:
             return float(value)
 
