@@ -59,8 +59,9 @@ class FileConfigEntry(ConfigEntry):
 class DirectoryConfigEntry(ConfigEntry):
     _example = "/tmp"
 
-    def __init__(self, yaml_path: [str], example: any = None, description: str or None = None, default: any = None,
-                 none_allowed: bool = None, check_existence: bool = False):
+    def __init__(self, yaml_path: [str], example: any=None, description: (str or
+        None)=None, default: any=None, none_allowed: bool=None, check_existence:
+        bool=False):
         """
         See ConfigEntry
         :param check_existence: whether to check for folder existence
